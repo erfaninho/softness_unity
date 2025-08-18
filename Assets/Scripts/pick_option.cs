@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using Oculus.Interaction.Surfaces;
 using UnityEngine;
 using UnityGLTF.Interactivity.Schema;
 // using UnityEngine.SceneManagement;
 public class SelectableObjectManager : MonoBehaviour
 {
+    public RightHandRayLogger rayLogger;
     public GameObject[] selectableObjects;
     public ArticulationBody[] bridgePlanes;
     public Material startMaterial;
@@ -15,11 +17,12 @@ public class SelectableObjectManager : MonoBehaviour
     public Material overDoneMaterial;
     public bool[] hasReachedOverDone;
     private bool released, started;
-    public GameObject pressure, startScene, visualSetup, contactPoint;
+    public GameObject pressure, startScene, visualSetup, contactPoint, ratingCylinder;
     public AudioSource soundSetup, vibrationSetup;
     public int testPhase = 0;
+    private MeshRenderer[] visualSetupMesh;
 
-    private List<int> userChoice = new List<int>();
+    private List<float> userChoice = new List<float>();
     private List<int> sequence = new List<int>();
     private List<int> shortTest = new List<int> { 0, 1, 2, 2, 1 };
     private int[] conditions = { 0, 1, 2, 3, 4, 5, 6 };
@@ -29,12 +32,12 @@ public class SelectableObjectManager : MonoBehaviour
 
     public bool testDone, userPicked, testStart;
 
-    int pickedNumber;
+    float pickedNumber;
 
     [Serializable]
     public class SessionData
     {
-        public List<int> userChoice;
+        public List<float> userChoice;
         public List<int> sequence;
         public int[] conditions;
 
@@ -102,6 +105,8 @@ public class SelectableObjectManager : MonoBehaviour
         startScene.SetActive(false);
         while (sequenceCounter < 5)
         {
+            ratingCylinder.SetActive(false);
+            visualSetup.SetActive(true);
             Debug.Log("ًQuick Test number: " + (sequenceCounter + 1));
             int completedTries = 0;
             userPicked = false;
@@ -114,6 +119,12 @@ public class SelectableObjectManager : MonoBehaviour
                 renderer.material = startMaterial;
             }
 
+            visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+            foreach (MeshRenderer mesh in visualSetupMesh)
+            {
+                mesh.enabled = true;
+            }
+
             foreach (ArticulationBody plane in bridgePlanes)
             {
                 ArticulationDrive drive = plane.xDrive;
@@ -123,24 +134,24 @@ public class SelectableObjectManager : MonoBehaviour
                     case 0:
                         soundSetup.volume = 0.25f;
                         vibrationSetup.volume = 0.25f;
-                        drive.stiffness = 2500;
-                        drive.damping = 250;
+                        drive.stiffness = 1000;
+                        drive.damping = 100;
                         // Debug.Log("stifness is " + 2500);
                         break;
 
                     case 1:
                         soundSetup.volume = 0.50f;
                         vibrationSetup.volume = 0.50f;
-                        drive.stiffness = 5000;
-                        drive.damping = 500;
+                        drive.stiffness = 1500;
+                        drive.damping = 150;
                         // Debug.Log("stifness is " + 5000);
                         break;
 
                     case 2:
                         soundSetup.volume = 0.75f;
                         vibrationSetup.volume = 0.75f;
-                        drive.stiffness = 7500;
-                        drive.damping = 750;
+                        drive.stiffness = 2500;
+                        drive.damping = 250;
                         // Debug.Log("stifness is " + 7500);
                         break;
 
@@ -196,13 +207,18 @@ public class SelectableObjectManager : MonoBehaviour
 
                 if (completedTries >= 2)
                 {
-                    Debug.Log("Waiting for user to press a number (0–9)...");
-
-                    // Wait for number key press
-                    yield return StartCoroutine(WaitForNumberKey());
-
-                    Debug.Log("User picked number: " + pickedNumber);
-
+                    Debug.LogError("Waiting for user to press a number (0–9)...");
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = false;
+                    }
+                    ratingCylinder.SetActive(true);
+                    yield return StartCoroutine(rayLogger.WaitForRayNumber(num => pickedNumber = num));
+                    Debug.LogError("User picked number: " + pickedNumber);
+                    sequenceCounter++;
+                    testDone = true;
+                    userChoice.Add(pickedNumber);
                 }
 
                 yield return null;
@@ -241,45 +257,73 @@ public class SelectableObjectManager : MonoBehaviour
             switch (conditions[conditionCounter])
             {
                 case 0:
-                    soundSetup.gameObject.SetActive(false);
-                    vibrationSetup.gameObject.SetActive(true);
-                    visualSetup.SetActive(false);
+                    soundSetup.volume = 0;
+                    vibrationSetup.volume = 1;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = false;
+                    }
                     break;
 
                 case 1:
-                    soundSetup.gameObject.SetActive(true);
-                    vibrationSetup.gameObject.SetActive(false);
-                    visualSetup.SetActive(false);
+                    soundSetup.volume = 1;
+                    vibrationSetup.volume = 0;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = false;
+                    }
                     break;
 
                 case 2:
-                    soundSetup.gameObject.SetActive(false);
-                    vibrationSetup.gameObject.SetActive(false);
-                    visualSetup.SetActive(true);
+                    soundSetup.volume = 0;
+                    vibrationSetup.volume = 0;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = true;
+                    }
                     break;
 
                 case 3:
-                    soundSetup.gameObject.SetActive(true);
-                    vibrationSetup.gameObject.SetActive(true);
-                    visualSetup.SetActive(false);
+                    soundSetup.volume = 1;
+                    vibrationSetup.volume = 1;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = false;
+                    }
                     break;
 
                 case 4:
-                    soundSetup.gameObject.SetActive(false);
-                    vibrationSetup.gameObject.SetActive(true);
-                    visualSetup.SetActive(true);
+                    soundSetup.volume = 0;
+                    vibrationSetup.volume = 1;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = true;
+                    }
                     break;
 
                 case 5:
-                    soundSetup.gameObject.SetActive(true);
-                    vibrationSetup.gameObject.SetActive(false);
-                    visualSetup.SetActive(true);
+                    soundSetup.volume = 1;
+                    vibrationSetup.volume = 0;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = false;
+                    }
                     break;
 
                 case 6:
-                    soundSetup.gameObject.SetActive(true);
-                    vibrationSetup.gameObject.SetActive(true);
-                    visualSetup.SetActive(true);
+                    soundSetup.volume = 1;
+                    vibrationSetup.volume = 1;
+                    visualSetupMesh = visualSetup.GetComponentsInChildren<MeshRenderer>();
+                    foreach (MeshRenderer mesh in visualSetupMesh)
+                    {
+                        mesh.enabled = true;
+                    }
                     break;
             }
             contactPoint.SetActive(true);
@@ -289,22 +333,22 @@ public class SelectableObjectManager : MonoBehaviour
                 switch (sequence[sequenceCounter])
                 {
                     case 0:
-                        soundSetup.volume = 0.25f;
-                        vibrationSetup.volume = 0.25f;
+                        soundSetup.volume = 0.25f*soundSetup.volume;
+                        vibrationSetup.volume = 0.25f*vibrationSetup.volume;
                         drive.stiffness = 2500;
                         drive.damping = 250;
                         break;
 
                     case 1:
-                        soundSetup.volume = 0.50f;
-                        vibrationSetup.volume = 0.50f;
+                        soundSetup.volume = 0.50f*soundSetup.volume;
+                        vibrationSetup.volume = 0.50f*vibrationSetup.volume;
                         drive.stiffness = 5000;
                         drive.damping = 500;
                         break;
 
                     case 2:
-                        soundSetup.volume = 0.75f;
-                        vibrationSetup.volume = 0.75f;
+                        soundSetup.volume = 0.75f*vibrationSetup.volume;
+                        vibrationSetup.volume = 0.75f*vibrationSetup.volume;
                         drive.stiffness = 7500;
                         drive.damping = 750;
                         break;
@@ -406,7 +450,7 @@ public class SelectableObjectManager : MonoBehaviour
     {
         var data = new SessionData
         {
-            userChoice = new List<int>(userChoice),
+            userChoice = new List<float>(userChoice),
             sequence = new List<int>(sequence),
             conditions = conditions,
             build = Application.version,

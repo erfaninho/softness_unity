@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "join_based_compression.sln"
+    "dotnet.defaultSolution": "softness_unity.sln"
 }
