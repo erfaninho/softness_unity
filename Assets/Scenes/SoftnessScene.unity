@@ -243,7 +243,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 5
   m_Mass: 1
-  m_ParentAnchorPosition: {x: 1.0910978, y: -0.0000022969034, z: 0.0000017586203}
+  m_ParentAnchorPosition: {x: 1.0910981, y: -0.0000022969034, z: 0.0000017586204}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
@@ -1847,7 +1847,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 5
   m_Mass: 1
-  m_ParentAnchorPosition: {x: 1.3200006, y: -0.0000022969034, z: 0.0000017586203}
+  m_ParentAnchorPosition: {x: 1.3200006, y: -0.0000022969034, z: 0.0000017586204}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
@@ -3608,6 +3608,65 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2484316072432802598, guid: f54012181eacade4ea242c65f804720f, type: 3}
   m_PrefabInstance: {fileID: 1675502978}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &934559182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 934559184}
+  - component: {fileID: 934559183}
+  m_Layer: 0
+  m_Name: DataLogger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &934559183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934559182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfef2d5390b612946bfc66f5251309a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sampleInterval: 0.05
+  saveTarget: 1
+  customFolder: 
+  experimentBehaviour: {fileID: 2081374343}
+  pressureHubBehaviour: {fileID: 2125941964}
+  audioSource: {fileID: 1276415474}
+  vibrationSource: {fileID: 1755033850}
+  experimentTypeNameCandidates:
+  - pick_option
+  - experimentLogic
+  - SelectableObjectManager
+  hubTypeNameCandidates:
+  - UdpPressureAudioHub
+  - massReceiver
+  participantIdOverride: 
+--- !u!4 &934559184
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934559182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.3420053, y: 0.58650374, z: -10.737619}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &989723370
 GameObject:
   m_ObjectHideFlags: 0
@@ -4216,7 +4275,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 5
   m_Mass: 1
-  m_ParentAnchorPosition: {x: 1.3200014, y: -0.0000022969034, z: 0.0000017586203}
+  m_ParentAnchorPosition: {x: 1.3200011, y: -0.0000022969034, z: 0.0000017586204}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
@@ -6690,7 +6749,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 5
   m_Mass: 1
-  m_ParentAnchorPosition: {x: 1.0931044, y: -0.0000022969034, z: 0.0000017586203}
+  m_ParentAnchorPosition: {x: 1.0931044, y: -0.0000022969034, z: 0.0000017586204}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
@@ -7061,7 +7120,7 @@ ArticulationBody:
   m_Enabled: 1
   serializedVersion: 5
   m_Mass: 1
-  m_ParentAnchorPosition: {x: 0.4899987, y: 0.52594984, z: 0.00911808}
+  m_ParentAnchorPosition: {x: 0.48999858, y: 0.52594984, z: 0.00911808}
   m_ParentAnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_AnchorPosition: {x: 0, y: 0, z: 0}
   m_AnchorRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
@@ -9317,3 +9376,4 @@ SceneRoots:
   - {fileID: 599822747}
   - {fileID: 1356988925}
   - {fileID: 1386797123}
+  - {fileID: 934559184}
